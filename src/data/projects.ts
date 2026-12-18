@@ -24,6 +24,41 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    slug: "participant-grouping-system",
+    name: "Participant Registration & Grouping System",
+    category: "project-gabut",
+    status: "completed",
+    date: "2026-12",
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS v4",
+      "Hono",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Vitest"
+    ],
+    repository: "https://github.com/dimassahid/participant-grouping-system",
+    description: {
+      id: "Aplikasi pendaftaran peserta dan pembagian kelompok otomatis untuk kegiatan, mulai dari formulir publik, pembagian kelompok berbasis dynamic programming, hingga alur persetujuan dan publikasi di dasbor admin.",
+      en: "A participant registration and automatic group allocation app for events, covering the public registration form, dynamic-programming group allocation, and an admin approval and publishing workflow."
+    },
+    highlights: {
+      id: [
+        "Pembagian kelompok otomatis dengan dynamic programming yang mematuhi kapasitas dan selisih usia, termasuk dukungan peminatan",
+        "Alur generate → tinjau → setujui → publikasikan, penyesuaian manual, penggabungan kelompok, serta halaman Cek Kelompok publik",
+        "Satu Cloudflare Worker untuk API Hono dan SPA React, dengan D1 sebagai basis data, 93 test Vitest, dan pengamanan sesi, CSRF, rate limit, serta Turnstile opsional"
+      ],
+      en: [
+        "Automatic group allocation using dynamic programming that respects capacity and age spread, with participant preference support",
+        "Generate → review → approve → publish workflow, manual adjustments, group merging, and a public Check Group page",
+        "One Cloudflare Worker serving the Hono API and React SPA, backed by D1, with 93 Vitest tests plus session, CSRF, rate-limit, and optional Turnstile protections"
+      ]
+    },
+    demo: false
+  },
+  {
     slug: "burp-request-signing",
     name: "Burp Suite Request Signing Automation",
     category: "security-tools",

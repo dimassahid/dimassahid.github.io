@@ -18,6 +18,7 @@ export const categories = {
   "security-awareness": { id: "Kesadaran Keamanan", en: "Security Awareness" },
   "infrastructure-security": { id: "Keamanan Infrastruktur", en: "Infrastructure Security" },
   "lab-writeups": { id: "Writeup Lab", en: "Lab Writeups" },
+  "project-gabut": { id: "Project Gabut", en: "Project Gabut" },
   general: { id: "Umum", en: "General" }
 } as const;
 
