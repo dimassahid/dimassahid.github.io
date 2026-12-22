@@ -24,6 +24,40 @@ export interface Project {
  */
 export const projects: Project[] = [
   {
+    slug: "burp-aes-gcm-auto-decrypt",
+    name: "Burp Suite AES-GCM Auto-Decrypt Extension",
+    category: "security-tools",
+    status: "completed",
+    date: "2026-12",
+    technologies: [
+      "Java",
+      "Burp Suite Extender API",
+      "AES-256-GCM",
+      "MD5-derived IV",
+      "Java Swing"
+    ],
+    url: "/notes/burp-aes-gcm-auto-decrypt/",
+    description: {
+      id: "Ekstensi Burp Suite yang mendekripsi body request dan response berenvelope AES-GCM secara otomatis di message editor, lalu mengenkripsi ulang payload yang sudah diedit sebelum diteruskan - tanpa hook Frida dan tanpa klien yang dimodifikasi.",
+      en: "A Burp Suite extension that transparently decrypts AES-GCM request and response bodies inside the message editor, then re-encrypts edited payloads before they leave the proxy - no Frida hooks and no patched client required."
+    },
+    highlights: {
+      id: [
+        "Skema dipecahkan dari perilaku klien: AES-GCM dengan application key statis, IV per pesan yang diturunkan dari hash MD5 ciphertext Base64, dan token sequence terenkripsi di header khusus yang membentuk IV kedua",
+        "Tab message editor mendekripsi dua arah secara otomatis: body request dilepas dari envelope URL-encoded lalu dirapikan menjadi JSON, sedangkan response memakai ulang sequence dari request pasangannya",
+        "Loop intercept: body terenkripsi diganti plaintext yang bisa diedit saat request ditahan, lalu dienkripsi ulang saat diteruskan dengan IV baru dan header sequence yang diperbarui",
+        "Edit Mode / Save Changes untuk round-trip dari tab, dengan state per message dan per editor controller karena nama class controller Burp diobfuscate"
+      ],
+      en: [
+        "Scheme reconstructed from client behaviour: AES-GCM with a static application key, a per-message IV derived from the MD5 hash of the Base64 ciphertext, and an encrypted sequence token in a custom header that seeds a second IV",
+        "Message editor tab decrypts both directions automatically: request bodies are unwrapped from the URL-encoded envelope and pretty-printed as JSON, while responses reuse the sequence number from the paired request",
+        "Intercept loop: encrypted bodies are swapped for editable plaintext while the request is held, then re-encrypted on forward with a fresh IV and an updated sequence header",
+        "Edit Mode / Save Changes for round-trip editing from the tab, with state keyed per message and per editor controller because Burp's controller class names are obfuscated"
+      ]
+    },
+    demo: false
+  },
+  {
     slug: "participant-grouping-system",
     name: "Participant Registration & Grouping System",
     category: "project-gabut",
